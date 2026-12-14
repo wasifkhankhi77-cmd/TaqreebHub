@@ -1,0 +1,353 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ──────────────────────────────────────────────────────────────────────
+   TaqreebHub design tokens
+   Colours are stored as "R G B" triplets so Tailwind can add opacity
+   (see tailwind.config.ts). Light = cream / blush / mauve, Dark = plum.
+   ────────────────────────────────────────────────────────────────────── */
+:root {
+  --cream: 249 245 241;
+  --blush: 239 216 208;
+  --sand: 243 236 231;
+  --card: 255 255 255;
+  --ink: 43 33 36;
+  --muted: 107 91 95;
+  --mauve: 134 82 93;
+  --mauve-deep: 110 63 73;
+  --line: 70 45 50;
+  --line-alpha: 0.14;
+  --success: 15 138 87;
+  --warning: 163 96 0;
+  --danger: 179 38 30;
+
+  --grid: 255 255 255;
+  --grid-alpha: 0.2;
+  --glass: 255 255 255;
+  --glass-alpha: 0.46;
+  --glass-edge: 0.7;
+  --btn-mauve: 134 82 93;
+  --btn-dark: 43 33 36;
+  --btn-dark-fg: 255 255 255;
+  --sheet-shadow: rgba(90, 50, 60, 0.45);
+}
+
+.dark {
+  --cream: 28 22 25;
+  --blush: 46 34 39;
+  --sand: 42 33 37;
+  --card: 36 29 32;
+  --ink: 246 239 236;
+  --muted: 190 176 179;
+  --mauve: 214 150 164;
+  --mauve-deep: 236 186 197;
+  --line: 255 255 255;
+  --line-alpha: 0.12;
+  --success: 84 204 144;
+  --warning: 240 172 64;
+  --danger: 246 132 122;
+
+  --grid: 255 255 255;
+  --grid-alpha: 0.035;
+  --glass: 255 255 255;
+  --glass-alpha: 0.07;
+  --glass-edge: 0.14;
+  --btn-mauve: 134 82 93;
+  --btn-dark: 246 239 236;
+  --btn-dark-fg: 43 33 36;
+  --sheet-shadow: rgba(0, 0, 0, 0.6);
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-blush font-sans text-ink antialiased;
+  min-height: 100vh;
+  background-image: linear-gradient(rgb(var(--grid) / var(--grid-alpha)) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--grid) / var(--grid-alpha)) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-serif;
+}
+
+::selection {
+  background: rgb(var(--mauve) / 0.28);
+}
+
+:focus-visible {
+  outline: 3px solid rgb(var(--mauve));
+  outline-offset: 3px;
+}
+
+/* Urdu: Nastaliq needs more line height, and letter-spacing breaks joined letters */
+html[lang='ur'] body {
+  font-family: var(--font-urdu), 'Noto Nastaliq Urdu', serif;
+  line-height: 2;
+}
+html[lang='ur'] h1,
+html[lang='ur'] h2,
+html[lang='ur'] h3,
+html[lang='ur'] h4,
+html[lang='ur'] .font-serif {
+  font-family: var(--font-urdu), 'Noto Nastaliq Urdu', serif;
+  line-height: 1.9;
+}
+html[lang='ur'] * {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+@layer components {
+  /* The cream "sheet" that holds every public page */
+  .sheet {
+    @apply relative mx-auto w-full max-w-[1240px] overflow-hidden rounded-[28px] bg-cream;
+    box-shadow: 0 40px 80px -40px var(--sheet-shadow);
+  }
+
+  .surface {
+    @apply rounded-[28px] border border-line bg-card shadow-soft;
+  }
+  .surface-sand {
+    @apply rounded-[24px] bg-sand;
+  }
+
+  /* Frosted glass panel */
+  .glass {
+    background: rgb(var(--glass) / var(--glass-alpha));
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgb(var(--glass) / var(--glass-edge));
+    box-shadow: inset 0 1px 0 rgb(var(--glass) / calc(var(--glass-edge) + 0.1)),
+      0 22px 44px -22px rgba(80, 45, 50, 0.45);
+  }
+
+  /* ── Buttons (glass pills) ───────────────────────────────────────── */
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-3 whitespace-nowrap rounded-full font-medium transition duration-200 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-sm {
+    @apply min-h-[40px] px-5 text-sm;
+  }
+  .btn-md {
+    @apply min-h-[48px] px-7 text-[15px];
+  }
+  .btn-lg {
+    @apply min-h-[58px] px-9 text-base;
+  }
+  .btn-icon {
+    @apply h-12 w-12 shrink-0 p-0;
+  }
+  .btn-icon-sm {
+    @apply h-10 w-10 shrink-0 p-0;
+  }
+
+  .btn-primary {
+    color: #fff;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 52%),
+      rgb(var(--btn-mauve) / 0.92);
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    backdrop-filter: blur(14px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -10px 18px rgba(255, 255, 255, 0.08),
+      0 14px 26px -14px rgba(110, 60, 75, 0.65);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.07);
+    transform: translateY(-1px);
+  }
+
+  .btn-dark {
+    color: rgb(var(--btn-dark-fg));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 50%),
+      rgb(var(--btn-dark) / 0.88);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 14px 28px -14px rgba(43, 33, 36, 0.7);
+  }
+  .btn-dark:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+  }
+
+  .btn-glass {
+    color: rgb(var(--ink));
+    background: rgb(var(--glass) / 0.45);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgb(var(--line) / 0.2);
+    box-shadow: inset 0 1px 0 rgb(var(--glass) / 0.9), 0 12px 24px -14px rgba(90, 50, 60, 0.4);
+  }
+  .btn-glass:hover {
+    background: rgb(var(--glass) / 0.7);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    @apply text-ink;
+  }
+  .btn-ghost:hover {
+    background: rgb(var(--ink) / 0.07);
+  }
+
+  .btn-danger {
+    color: rgb(var(--danger));
+    background: rgb(var(--danger) / 0.12);
+    border: 1px solid rgb(var(--danger) / 0.32);
+  }
+  .btn-danger:hover {
+    background: rgb(var(--danger) / 0.2);
+  }
+
+  .btn-success {
+    color: #fff;
+    background: rgb(var(--success));
+    border: 1px solid rgb(255 255 255 / 0.35);
+  }
+  .btn-success:hover {
+    filter: brightness(1.08);
+  }
+
+  /* ── Orbs (the glossy spheres from the design) ───────────────────── */
+  .orb {
+    @apply pointer-events-none absolute rounded-full;
+  }
+  .orb-pink {
+    background: radial-gradient(circle at 34% 28%, #f3d2d6 0%, #c48a92 34%, #7a3550 78%, #4a2a33 100%);
+    box-shadow: inset -8px -10px 20px rgba(40, 10, 25, 0.4), inset 6px 8px 15px rgba(255, 255, 255, 0.5),
+      0 22px 36px -14px rgba(122, 53, 80, 0.55);
+  }
+  .orb-violet {
+    background: radial-gradient(circle at 34% 28%, #e3c2f0 0%, #9a5bc0 36%, #5a2f86 80%);
+    box-shadow: inset -6px -8px 16px rgba(25, 5, 50, 0.4), inset 5px 6px 12px rgba(255, 255, 255, 0.5),
+      0 18px 30px -12px rgba(90, 47, 134, 0.5);
+  }
+
+  /* ── Form controls ───────────────────────────────────────────────── */
+  .field {
+    @apply min-h-[48px] w-full rounded-2xl border border-line bg-card/80 px-4 text-[15px] text-ink transition placeholder:text-muted/80 focus:border-mauve focus:outline-none focus:ring-2 focus:ring-mauve/30 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  textarea.field {
+    @apply min-h-[110px] py-3;
+  }
+  select.field {
+    @apply appearance-none bg-no-repeat pe-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23986f78' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 14px center;
+    background-size: 16px;
+  }
+  html[dir='rtl'] select.field {
+    background-position: left 14px center;
+  }
+
+  .eyebrow {
+    @apply text-[13px] font-semibold uppercase tracking-[0.24em] text-mauve-deep;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden rounded-2xl bg-ink/10;
+  }
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgb(var(--glass) / 0.35), transparent);
+    animation: skeleton-shimmer 1.6s infinite;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Range slider thumbs */
+.range-input {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: none;
+  background: transparent;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 34% 28%, #f3d2d6 0%, #c48a92 40%, #86525d 100%);
+  border: 2px solid #fff;
+  box-shadow: 0 4px 10px rgba(90, 50, 60, 0.4);
+  cursor: grab;
+}
+.range-input::-moz-range-thumb {
+  pointer-events: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 34% 28%, #f3d2d6 0%, #c48a92 40%, #86525d 100%);
+  border: 2px solid #fff;
+  box-shadow: 0 4px 10px rgba(90, 50, 60, 0.4);
+  cursor: grab;
+}
+.range-input:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid rgb(var(--mauve));
+  outline-offset: 2px;
+}
+
+/* Print: only the invoice */
+@media print {
+  body {
+    background: #fff !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .invoice-print,
+  .invoice-print * {
+    visibility: visible;
+  }
+  .invoice-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
